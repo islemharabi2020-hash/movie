@@ -167,3 +167,29 @@ h1 {
   font-weight: bold;
   letter-spacing: 2px;
 }
+.details-container {
+  text-align: center;
+  padding: 30px;
+  color: white;
+}
+
+.trailer iframe {
+  margin-top: 20px;
+  border-radius: 10px;
+}
+
+.back-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: #e50914;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  background: #b00610;
+}
+

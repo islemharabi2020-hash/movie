@@ -1,16 +1,13 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import "./App.css";
 
 const MovieCard = ({ movie }) => {
-  const getStarColor = (index) => {
-    if (movie.rating >= 4) return "#FFD700"; // gold
-    if (movie.rating === 3) return "#C0C0C0"; // silver
-    return "#777"; // gray
-  };
-
   return (
     <div className="movie-card">
-      <img src={movie.image} alt={movie.title} className="movie-img" />
+      <Link to={`/movie/${movie.title}`}>
+        <img src={movie.image} alt={movie.title} className="movie-img" />
+      </Link>
       <div className="movie-info">
         <h3>{movie.title}</h3>
         <p>{movie.year}</p>
@@ -18,9 +15,7 @@ const MovieCard = ({ movie }) => {
           {[...Array(5)].map((_, i) => (
             <span
               key={i}
-              style={{
-                color: i < movie.rating ? getStarColor(i) : "#333",
-              }}
+              className={i < movie.rating ? "star filled" : "star"}
             >
               ★
             </span>
